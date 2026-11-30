@@ -38,7 +38,8 @@ export function summarize(config) {
     }
 }
 
-// Models for each role. Roles not listed here use the runtime default.
+// Models for each role.
+const REVIEWER_MODEL = { model: "claude-opus-5.5", reasoningEffort: "high" };
 const CHECKER_MODEL = { model: "gpt-6.2-sol", reasoningEffort: "high" };
 const MECHANICAL_MODEL = { model: "gpt-6.1-terra", reasoningEffort: "high" };
 
@@ -196,7 +197,11 @@ async function runParallel(ctx, scope, config) {
     ctx.phase("Find");
     const perAngle = await ctx.parallel(
         config.angles.map((angle) => () =>
-            ctx.agent(finderPrompt(scope, angle, config.perAngle), { label: `find:${angle}`, schema: findingsSchema }),
+            ctx.agent(finderPrompt(scope, angle, config.perAngle), {
+                label: `find:${angle}`,
+                schema: findingsSchema,
+                ...REVIEWER_MODEL,
+            }),
         ),
     );
     const failedAngles = config.angles.filter((_, i) => perAngle[i] == null);
@@ -213,6 +218,7 @@ async function runParallel(ctx, scope, config) {
     const sweep = await ctx.agent(sweepPrompt(scope, first.kept, first.refuted, config.sweep), {
         label: "sweep",
         schema: findingsSchema,
+        ...REVIEWER_MODEL,
     });
     if (!sweep) ctx.log("Sweep failed; continuing without it.");
     const extra = realFindings(sweep).slice(0, config.sweep);
@@ -255,11 +261,11 @@ export async function runReview(ctx, level) {
         config.mode === "inline"
             ? inlinePrompt(target, config.angles, config.perAngle, config.stance, config.cap)
             : lowPrompt(target, config.cap);
-    let result = await ctx.agent(prompt, { label: "review", schema: singleReviewSchema });
+    let result = await ctx.agent(prompt, { label: "review", schema: singleReviewSchema, ...REVIEWER_MODEL });
     const reviewRetried = !result;
     if (reviewRetried) {
         ctx.log("The review agent failed; retrying once.");
-        result = await ctx.agent(prompt, { label: "review-retry", schema: singleReviewSchema });
+        result = await ctx.agent(prompt, { label: "review-retry", schema: singleReviewSchema, ...REVIEWER_MODEL });
     }
     if (!result) throw new Error("The review agent failed twice.");
     if (result.empty) return finish(ctx, level, result.scope, [], { empty: true, reviewRetried });
