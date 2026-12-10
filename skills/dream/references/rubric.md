@@ -47,7 +47,7 @@ Apply these collection rules:
 | --- | --- | --- | --- | --- |
 | Global injected | `~/.copilot/copilot-instructions.md` | Every turn in every repo | Cross-repo preferences, communication rules, machine guardrails | Under 100 lines |
 | Repo injected | `<repo>/AGENTS.md` or `<repo>/.github/copilot-instructions.md` | Every turn in `<repo>` | Repo-wide invariants, build or test quirks, architecture boundaries | Under 150 lines |
-| User skill | `<agent-skills>/skills/<name>/` (or `bstack/`, `csharp/`, `~/.agents/skills/<name>/`) | Triggered by `description` across repos | Reusable cross-repo workflows and domain procedures | `SKILL.md` under 50 lines |
+| User skill | `<agent-skills>/skills/<name>/` (or `~/.agents/skills/<name>/`) | Triggered by `description` across repos | Reusable cross-repo workflows and domain procedures | `SKILL.md` under 50 lines |
 | Repo skill | `<repo>/.github/skills/<name>/` or `<repo>/.agents/skills/<name>/` | Triggered by `description` in `<repo>` | Repo-specific multi-step procedures | `SKILL.md` under 50 lines |
 
 Apply these routing rules:
@@ -78,7 +78,7 @@ Accept a candidate only when it passes every check below:
 - **Recurring or explicit.** Promote a candidate only when it has evidence across at least two sessions (within the window or matched against `~/.copilot/dream-watchlist.md`) or a direct user rule for future turns; record other validated single-session candidates in `~/.copilot/dream-watchlist.md`.
 - **Captures costly wins.** Include non-obvious commands, flags, or workflows that succeeded after trial and error, alongside mistakes.
 - **Invisible in the workspace.** Drop facts that an agent can read from manifests, file trees, types, git state, or `--help`.
-- **Fits prose.** When a compiler check, test, script, or linter can block the mistake mechanically (see [correct](../../../bstack/correct/SKILL.md)), move the candidate to the structural-check section of the chat digest.
+- **Fits prose.** When a compiler check, test, script, or linter can block the mistake mechanically (see [correct](../../correct/SKILL.md)), move the candidate to the structural-check section of the chat digest.
 
 ## Watchlist (`~/.copilot/dream-watchlist.md`)
 

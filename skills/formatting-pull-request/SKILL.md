@@ -5,8 +5,6 @@ description: Pull request formatting guide. Use when submitting a pull request.
 
 # Formatting pull requests
 
-Read the the full diff and any linked/related issues before writing.
-
 ## Title
 
 - Use an imperative verb in sentence case: `Add`, `Fix`, `Update`, `Use`, `Preserve`, or another precise action.
