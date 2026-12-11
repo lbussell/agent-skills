@@ -56,4 +56,7 @@ Write an inline visualization that is a list of the proposals, with each proposa
 Do not repeat the proposals, you only write them once.
 
 ### Fallback Presentation technique
-Write a html file into a temporary location that has pairs of proposal + background-section in foldout. Then also respond with the proposals without background sections inline, and after every proposal emit a link to the html file at the correct anchor, that when clicked, will open the html file at that proposals foldout. background sections always start collapsed. use `./fallback-render.html` as a template.
+Write an HTML file into a temporary location that has pairs of proposal + background-section in foldout, using `./fallback-render.html` as a template.
+Background sections always start collapsed.
+Open the HTML file immediately after writing it: if a `browser` canvas is available (such as `open_canvas` with `canvasId: "browser"`), open its `file://` URL there and reuse the same `instanceId` (for example `"lplan"`) across rounds so each round updates the same panel; otherwise, open it in the system default browser (`Start-Process` on Windows, `open` on macOS, `xdg-open` on Linux).
+Then also respond with the proposals without background sections inline, and after every proposal emit a link to the HTML file at the correct anchor, that when clicked, will open the HTML file at that proposal's foldout.
